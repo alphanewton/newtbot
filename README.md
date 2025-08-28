@@ -44,7 +44,7 @@ Message → stores conversation history between Guest ↔ Chatbot.
 🚀 Getting Started
 
 1. Clone Repo
-   git clone https://github.com/your-username/intercom-clone.git
+   git clone [https://github.com/your-username/intercom-clone.git](https://github.com/alphanewton/newtbot)
    cd intercom-clone
 
 2. Install Dependencies
