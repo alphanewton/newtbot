@@ -1,36 +1,71 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+Newtbot 🚀
 
-## Getting Started
+An AI-powered Intercom clone built with Next.js 14, Clerk, NeonDB, StepZen GraphQL, Apollo Client, TailwindCSS, ShadCN, DaisyUI, and OpenAI.
+This project demonstrates a full-stack SaaS-style architecture with authentication, role-based dashboards, real-time chat, and customizable AI-powered chatbots.
 
-First, run the development server:
+✨ Features
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+🔑 Authentication & Authorization — powered by Clerk, with role separation (Admin vs Guest).
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+🤖 Custom Chatbots — admins can create, edit, and delete bots with unique names & personalities.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+💬 Persistent Chat Sessions — guests can interact with bots; all sessions and messages are stored in NeonDB.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+📊 Admin Dashboard — view/manage chatbots, sessions, and chatbot characteristics.
 
-## Learn More
+🎨 Modern UI — built with ShadCN, DaisyUI, and TailwindCSS.
 
-To learn more about Next.js, take a look at the following resources:
+🧩 GraphQL Backend — StepZen introspects the Postgres schema and generates a flexible GraphQL API.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+⚡ Optimized Frontend — Next.js 14 server & client components, Apollo Client caching.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+🔮 AI Responses — OpenAI’s completions API powers dynamic chatbot conversations.
 
-## Deploy on Vercel
+🏗️ Tech Stack
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Frontend: Next.js 14, TypeScript, Apollo Client, TailwindCSS, ShadCN, DaisyUI
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Backend: StepZen (GraphQL over Postgres), NeonDB (PostgreSQL)
+
+Auth: Clerk
+
+AI: Gemini 2.5 Flash
+
+Deployment: Vercel (frontend), StepZen (GraphQL backend)
+
+🗄️ Database Schema
+
+Chatbot → can have many Chat Sessions.
+
+Chat Session → belongs to one Guest, can have many Messages.
+
+Message → stores conversation history between Guest ↔ Chatbot.
+
+🚀 Getting Started
+
+1. Clone Repo
+   git clone https://github.com/your-username/intercom-clone.git
+   cd intercom-clone
+
+2. Install Dependencies
+   npm install
+
+3. Setup Environment Variables
+
+Create .env.local:
+
+NEXT_PUBLIC_CLERK_FRONTEND_API=your_clerk_key
+CLERK_API_KEY=your_clerk_api_key
+DATABASE_URL=your_neon_db_url
+STEPZEN_API_KEY=your_stepzen_api_key
+OPENAI_API_KEY=your_openai_api_key
+
+4. Seed Database
+   psql $DATABASE_URL -f db/seed.sql
+
+5. Run StepZen
+   stepzen import postgresql
+   stepzen start
+
+6. Run Dev Server
+   npm run dev
