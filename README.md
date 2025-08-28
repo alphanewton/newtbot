@@ -1,4 +1,4 @@
-Newtbot 🚀
+Newtbot 🚀 - Live Deployment(https://newtbot-4t84r12d4-alphanewtons-projects.vercel.app/)
 
 An AI-powered Intercom clone built with Next.js 14, Clerk, NeonDB, StepZen GraphQL, Apollo Client, TailwindCSS, ShadCN, DaisyUI, and OpenAI.
 This project demonstrates a full-stack SaaS-style architecture with authentication, role-based dashboards, real-time chat, and customizable AI-powered chatbots.
